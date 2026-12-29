@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1520" />
+  <title>حاسبة العملات</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>حاسبة العملات</strong>
+      <span id="syncStatus">محلي / جاهز</span>
+    </div>
+    <div class="top-actions">
+      <button id="syncBtn" type="button" class="btn-ghost">تحديث</button>
+      <button id="themeBtn" type="button" class="btn-ghost">نهاري</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. الحاسبة -->
+    <section id="tab-calc" class="panel active">
+      <div class="seg">
+        <button type="button" data-mode="buy" class="active">شراء</button>
+        <button type="button" data-mode="sell">بيع</button>
+      </div>
+
+      <div class="card">
+        <label for="fromCur">من</label>
+        <select id="fromCur"></select>
+        <input id="fromAmt" type="number" inputmode="decimal" step="any" placeholder="0.00" />
+      </div>
+
+      <div class="swap-row">
+        <button id="swapBtn" type="button" class="swap-btn" aria-label="عكس">⇅</button>
+      </div>
+
+      <div class="card">
+        <label for="toCur">إلى</label>
+        <select id="toCur"></select>
+        <div id="toResult" class="result">0.00</div>
+      </div>
+
+      <div class="card meta-card">
+        <div class="row">
+          <label for="manualRate">سعر الصرف المعتمد</label>
+          <input id="manualRate" type="number" inputmode="decimal" step="any" />
+        </div>
+        <div class="row">
+          <label for="sypRateInput">سعر 1 USD بالليرة السورية (SYP)</label>
+          <input id="sypRateInput" type="number" inputmode="decimal" step="any" />
+        </div>
+        <div class="row actions-row">
+          <button id="copyBtn" type="button" class="btn">نسخ النتيجة</button>
+          <button id="shareBtn" type="button" class="btn-outline">مشاركة</button>
+        </div>
+        <div id="toastMsg" class="muted" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 2. حاسبة الباقي -->
+    <section id="tab-change" class="panel">
+      <div class="card">
+        <label for="billAmt">قيمة الفاتورة</label>
+        <div class="grid-2">
+          <input id="billAmt" type="number" inputmode="decimal" step="any" placeholder="0.00" />
+          <select id="billCur"></select>
+        </div>
+      </div>
+
+      <div class="card">
+        <label for="paidAmt">المبلغ المدفوع</label>
+        <div class="grid-2">
+          <input id="paidAmt" type="number" inputmode="decimal" step="any" placeholder="0.00" />
+          <select id="paidCur"></select>
+        </div>
+        <div class="chips" id="quickBills"></div>
+      </div>
+
+      <div class="card result-card">
+        <div class="row">
+          <span class="label">الباقي المستحق</span>
+          <select id="changeOutCur" class="mini-select"></select>
+        </div>
+        <div id="changeOut" class="result">0.00</div>
+        <div id="changeSub" class="muted">—</div>
+      </div>
+    </section>
+
+    <!-- 3. أسعار الصرف -->
+    <section id="tab-rates" class="panel">
+      <div class="card">
+        <div class="row">
+          <strong>تنبيه عند سعر (USD → SYP)</strong>
+          <span id="alertState" class="badge">مطفأ</span>
+        </div>
+        <div class="grid-2 mt">
+          <input id="alertTarget" type="number" inputmode="decimal" step="any" placeholder="الهدف" />
+          <select id="alertDir">
+            <option value="gte">إذا وصل أو تجاوز</option>
+            <option value="lte">إذا هبط إلى أو أقل</option>
+          </select>
+        </div>
+        <button id="saveAlertBtn" type="button" class="btn mt">حفظ التنبيه</button>
+      </div>
+      <div id="ratesList" class="stack"></div>
+    </section>
+
+    <!-- 4. الذهب -->
+    <section id="tab-gold" class="panel">
+      <div class="card">
+        <div class="grid-3">
+          <div>
+            <label for="goldOz">الأونصة ($)</label>
+            <input id="goldOz" type="number" inputmode="decimal" step="any" value="2650" />
+          </div>
+          <div>
+            <label for="goldGrams">الوزن (غ)</label>
+            <input id="goldGrams" type="number" inputmode="decimal" step="any" value="1" />
+          </div>
+          <div>
+            <label for="goldLabor">صياغة/غ ($)</label>
+            <input id="goldLabor" type="number" inputmode="decimal" step="any" value="0" />
+          </div>
+        </div>
+      </div>
+      <div id="goldList" class="stack"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button type="button" data-tab="calc" class="active">الحاسبة</button>
+    <button type="button" data-tab="change">الباقي</button>
+    <button type="button" data-tab="rates">الأسعار</button>
+    <button type="button" data-tab="gold">الذهب</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

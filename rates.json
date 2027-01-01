@@ -1,10 +1,10 @@
 {
   "base": "USD",
-  "updated_at": "2026-12-31 19:29:04 UTC",
+  "updated_at": "2027-01-01 00:54:13 UTC",
   "rates": {
     "SYP": null,
-    "TRY": 51.702274,
-    "EUR": 0.943663,
+    "TRY": 51.8376,
+    "EUR": 0.944733,
     "SAR": null,
     "AED": null
   }
